@@ -1,65 +1,65 @@
 # Pokédex
 
-Pokédex que lista pokémons consumindo a [PokeAPI](https://pokeapi.co/), feita em
-**JavaScript puro** — sem framework, sem build, sem dependências. Basta abrir o arquivo
-no navegador.
+A Pokédex that lists pokémon from the [PokeAPI](https://pokeapi.co/), built in **vanilla
+JavaScript** — no framework, no build step, no dependencies. Open the file in a browser and
+it works.
 
-## O que faz
+## What it does
 
-Ao carregar a página, o script busca a primeira lista de pokémons na API, faz uma
-requisição por pokémon para pegar os detalhes e monta um card para cada um, com sprite,
-nome e número formatado (`#001`, `#025`). O layout usa flexbox e os cards têm uma leve
-animação ao passar o mouse.
+On load, the script fetches the first page of pokémon from the API, requests each one
+individually for its details, and builds a card per pokémon with its sprite, name and
+formatted number (`#001`, `#025`). The layout uses flexbox and the cards lift slightly on
+hover.
 
-## Como executar
+## How to run
 
-Não precisa instalar nada. Clone o repositório e abra o `pokemon.html` no navegador:
+Nothing to install. Clone the repository and open `pokemon.html` in the browser:
 
 ```bash
 git clone https://github.com/MariahBork/pokedex_univali.git
 cd pokedex_univali
 ```
 
-Se o navegador bloquear as requisições por causa da política de CORS ao abrir o arquivo
-direto (`file://`), sirva a pasta com um servidor local:
+If the browser blocks the requests because of the CORS policy when opening the file
+directly (`file://`), serve the folder instead:
 
 ```bash
 python3 -m http.server 8000
-# abra http://localhost:8000/pokemon.html
+# open http://localhost:8000/pokemon.html
 ```
 
-## Estrutura
+## Structure
 
 ```
 pokedex_univali/
-├── pokemon.html   estrutura da página
-├── pokemon.css    estilos dos cards e do layout
-└── pokemon.js     requisições à PokeAPI e criação dos cards
+├── pokemon.html   page structure
+├── pokemon.css    card and layout styles
+└── pokemon.js     PokeAPI requests and card creation
 ```
 
-## Como o JavaScript funciona
+## How the JavaScript works
 
-O fluxo tem duas etapas de `fetch`:
+The flow takes two `fetch` steps:
 
-1. **Lista:** `GET https://pokeapi.co/api/v2/pokemon/?limit=50` devolve apenas nomes e
-   URLs, não os dados completos.
-2. **Detalhes:** para cada item da lista, um segundo `fetch` na URL do pokémon traz o
-   `sprites.front_default` e o `id`.
+1. **List:** `GET https://pokeapi.co/api/v2/pokemon/?limit=50` returns names and URLs only,
+   not the full data.
+2. **Details:** for each item in that list, a second `fetch` on the pokémon's URL brings
+   back `sprites.front_default` and the `id`.
 
-O card é criado com `document.createElement` e o conteúdo entra via `innerHTML`,
-usando os dados da resposta. Cada `fetch` tem seu próprio `.catch`, então a falha de um
-pokémon não derruba a lista inteira.
+Each card is created with `document.createElement` and filled through `innerHTML` using the
+response data. Every `fetch` has its own `.catch`, so one failed pokémon does not take down
+the whole list.
 
-## O que eu aprenderia fazendo de novo
+## What I would do differently
 
-- **`Promise.all` no lugar de `forEach`.** Hoje as 50 requisições saem em paralelo sem
-  controle e cada card aparece quando fica pronto, fora de ordem. Com
-  `await Promise.all(...)` os cards sairiam todos juntos, na ordem da lista.
-- **Tratamento de erro visível.** O erro só vai para o console; quem está usando a
-  página não vê nada. Faltaria uma mensagem na tela e um botão de tentar de novo.
-- **Paginação.** O limite está fixado em 50 pokémons, sem forma de carregar mais.
+- **`Promise.all` instead of `forEach`.** The 50 requests fire in parallel today without
+  coordination, and each card appears when it is ready, out of order. With
+  `await Promise.all(...)` the cards would appear together, in list order.
+- **Visible error handling.** Errors go only to the console, so nothing tells the person on
+  the page that something failed. The fix is a message on screen and a retry button.
+- **Pagination.** The limit is fixed at 50 pokémon with no way to load more.
 
-## Tecnologias
+## Tech
 
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -67,4 +67,4 @@ pokémon não derruba a lista inteira.
 
 ---
 
-**Autora:** Mariah Bork · Ciência da Computação, Univali
+**Author:** Mariah Bork · Computer Science, Univali
