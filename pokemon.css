@@ -70,3 +70,71 @@ h1 {
     margin-bottom: 10px;
     font-weight: bold;
 }
+/* Added with the loading and error states. */
+.status {
+    text-align: center;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.status--loading {
+    background-color: #eef4ff;
+    color: #24487a;
+}
+
+.status--warning {
+    background-color: #fff6e0;
+    color: #7a5a10;
+}
+
+.status--error {
+    background-color: #ffeaea;
+    color: #8a2020;
+}
+
+.retry {
+    display: block;
+    margin: 0 auto 24px;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #fff;
+    background-color: #b02a2a;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.retry:hover {
+    background-color: #8f2121;
+}
+
+.retry:focus-visible {
+    outline: 3px solid #24487a;
+    outline-offset: 2px;
+}
+
+/* The grid became a list, so the markers and the default padding go away. */
+.card-container {
+    list-style: none;
+    padding: 0;
+}
+
+/* Motion is decoration here; the card has to read without it. */
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+/* `.retry` sets display, and a display rule beats the browser's default for
+   [hidden]. Without this the button shows up even when it is marked hidden. */
+[hidden] {
+    display: none !important;
+}
