@@ -9,9 +9,15 @@
 <body>
     <div class="container">
         <h1>Pokédex</h1>
-        <div class="card-container" id="pokemons">
-            <!-- Os pokémons serão inseridos aqui! -->
-        </div>
+
+        <!-- Loading, warning and error messages land here. aria-live tells a
+             screen reader to announce the change without moving the focus. -->
+        <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+        <button id="retry" class="retry" type="button" hidden>Tentar novamente</button>
+
+        <!-- The cards are announced as a list, so a screen reader counts them. -->
+        <ul class="card-container" id="pokemons" aria-label="Lista de Pokémon"></ul>
     </div>
     <script src="pokemon.js"></script>
 </body>
