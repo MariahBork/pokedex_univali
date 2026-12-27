@@ -10,6 +10,13 @@
     <div class="container">
         <h1>Pokédex</h1>
 
+        <!-- Busca: filtra a lista já carregada, sem pedir de novo à API. -->
+        <div class="busca-wrap">
+            <label class="visually-hidden" for="busca">Buscar Pokémon pelo nome</label>
+            <input id="busca" class="busca" type="search" placeholder="Buscar por nome…"
+                   autocomplete="off" spellcheck="false">
+        </div>
+
         <!-- Loading, warning and error messages land here. aria-live tells a
              screen reader to announce the change without moving the focus. -->
         <p id="status" class="status" role="status" aria-live="polite" hidden></p>

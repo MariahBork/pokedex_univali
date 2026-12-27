@@ -20,14 +20,19 @@ function cardMarkup({ name, id, imageUrl }) {
     const displayName = name.charAt(0).toUpperCase() + name.slice(1);
     const number = String(id).padStart(3, '0');
 
+    // O container é um <ul>, e <ul> só aceita <li>. Antes o card era um
+    // <article> solto dentro da lista, o que é HTML inválido e atrapalha
+    // leitor de tela a contar os itens.
     return `
-        <article class="card">
-            <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(displayName)} official artwork" loading="lazy" width="96" height="96">
-            <div class="card-body">
-                <h2 class="card-title">${escapeHtml(displayName)}</h2>
-                <p class="card-id">#${number}</p>
-            </div>
-        </article>
+        <li class="card-item">
+            <article class="card">
+                <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(displayName)} official artwork" loading="lazy" width="96" height="96">
+                <div class="card-body">
+                    <h2 class="card-title">${escapeHtml(displayName)}</h2>
+                    <p class="card-id">#${number}</p>
+                </div>
+            </article>
+        </li>
     `;
 }
 
@@ -84,6 +89,7 @@ async function loadPokemons() {
             throw new Error('No Pokémon came back from the API');
         }
 
+        todos = pokemons;   // guarda para a busca
         grid.insertAdjacentHTML('beforeend', pokemons.map(cardMarkup).join(''));
 
         if (list) {
@@ -107,9 +113,39 @@ async function loadPokemons() {
     }
 }
 
+// ---- Busca ---------------------------------------------------------------
+
+// Guarda o que veio da API para filtrar sem pedir de novo. Buscar na rede a
+// cada tecla digitada seria 1 requisição por letra.
+let todos = [];
+
+function aplicarBusca() {
+    const campo = document.getElementById('busca');
+    const termo = (campo ? campo.value : '').trim().toLowerCase();
+    const grid = document.getElementById(GRID_ID);
+
+    const visiveis = todos.filter(p =>
+        !termo || p.name.toLowerCase().indexOf(termo) !== -1
+    );
+
+    grid.innerHTML = visiveis.map(cardMarkup).join('');
+
+    if (termo) {
+        setStatus(
+            visiveis.length
+                ? `${visiveis.length} de ${todos.length} Pokémon para “${termo}”.`
+                : `Nenhum Pokémon encontrado para “${termo}”.`,
+            visiveis.length ? '' : 'warning'
+        );
+    } else {
+        setStatus('', '');
+    }
+}
+
 function retry() {
     const grid = document.getElementById(GRID_ID);
     grid.innerHTML = '';
+    todos = [];
     const retryButton = document.getElementById('retry');
     if (retryButton) retryButton.hidden = true;
     loadPokemons();
@@ -118,5 +154,12 @@ function retry() {
 document.addEventListener('DOMContentLoaded', () => {
     const retryButton = document.getElementById('retry');
     if (retryButton) retryButton.addEventListener('click', retry);
+
+    const campo = document.getElementById('busca');
+    if (campo) {
+        campo.addEventListener('input', aplicarBusca);
+        campo.addEventListener('search', aplicarBusca);
+    }
+
     loadPokemons();
 });

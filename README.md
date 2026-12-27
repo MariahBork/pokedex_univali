@@ -68,3 +68,20 @@ the whole list.
 ---
 
 **Author:** Mariah Bork · Computer Science, Univali
+
+## Live demo
+
+> **Open the Pokédex:** https://mariahbork.github.io/pokedex_univali/
+
+### Search
+
+The page loads fifty Pokémon from the PokeAPI on open. Typing in the field filters the
+list already in memory — no extra request per keystroke, which would be one round trip per
+letter. Clearing the field restores all fifty.
+
+### Fixed after the original version
+
+**Invalid list markup.** The cards were `<article>` elements placed directly inside a
+`<ul>`, and a list only accepts `<li>`. It renders, but it is invalid HTML and it stops a
+screen reader from counting the items. Each card is now wrapped in an `<li>`, and the
+visual card stayed an `<article>` inside it.
